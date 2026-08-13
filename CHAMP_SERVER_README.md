@@ -188,6 +188,13 @@ Checkpoint saved: checkpoints/model_2016.nc
 
 > **Note:** Use `--use-simulation` flag when real ERA5 data is not yet downloaded; it generates synthetic training data from the template dataset. Remove this flag when using actual downloaded data.
 
+**HPC Submission (CHAMP Cluster):**
+Rather than executing training and validation interactively, you can submit the job to the PBS scheduler:
+```bash
+qsub train_graphcast.pbs
+```
+This automates the environment setup, runs Stage 3 fine-tuning (using the default epoch count configured in python), runs Stage 2 validation, and performs hardware benchmarking on a dedicated compute node.
+
 ---
 
 ### Step 7 — Validate the Fine-Tuned Model
