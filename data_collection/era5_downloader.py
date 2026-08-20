@@ -45,6 +45,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 # ─── Logging ──────────────────────────────────────────────────────────────────
+os.makedirs("logs", exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="[%(asctime)s - %(levelname)s] %(message)s",

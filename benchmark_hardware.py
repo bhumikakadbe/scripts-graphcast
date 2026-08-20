@@ -6,13 +6,9 @@ import psutil
 import threading
 import subprocess
 import dataclasses
-import numpy as np
 import xarray as xr
 import pandas as pd
 import jax
-import jax.numpy as jnp
-import haiku as hk
-import optax
 
 sys.path.insert(0, os.path.abspath(os.path.dirname(__file__)))
 

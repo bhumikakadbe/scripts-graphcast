@@ -15,6 +15,7 @@ echo "=========================================="
 
 cd /scratch/asheesh/scripts-graphcast || exit 1
 
+module load python/3.11 2>/dev/null || true
 source graphcast_env/bin/activate
 
 export XLA_PYTHON_CLIENT_PREALLOCATE=false
@@ -55,6 +56,13 @@ echo "Benchmark Hardware"
 echo "=========================================="
 
 time python benchmark_hardware.py
+
+echo
+echo "=========================================="
+echo "Packaging Outputs for Transfer (Step 13)"
+echo "=========================================="
+
+zip -r graphcast_2015_outputs.zip checkpoints/ logs/ static/
 
 echo
 echo "=========================================="

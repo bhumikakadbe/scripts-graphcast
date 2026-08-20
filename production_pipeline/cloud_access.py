@@ -28,7 +28,9 @@ class CloudAccessClient:
     def download_gcs_blob(self, bucket_name: str, blob_name: str, destination_path: str):
         """Downloads a file from a Google Cloud Storage bucket with fault tolerance."""
         logger.info(f"Downloading from GCS: gs://{bucket_name}/{blob_name} -> {destination_path}")
-        os.makedirs(os.path.dirname(destination_path), exist_ok=True)
+        dest_dir = os.path.dirname(destination_path)
+        if dest_dir:
+            os.makedirs(dest_dir, exist_ok=True)
         
         bucket = self.gcs_client.bucket(bucket_name)
         blob = bucket.blob(blob_name)
@@ -53,7 +55,9 @@ class CloudAccessClient:
     def download_http_file(self, url: str, destination_path: str):
         """Downloads file from AWS S3 (NOAA public datasets) or ECMWF via HTTP."""
         logger.info(f"Downloading via HTTP: {url} -> {destination_path}")
-        os.makedirs(os.path.dirname(destination_path), exist_ok=True)
+        dest_dir = os.path.dirname(destination_path)
+        if dest_dir:
+            os.makedirs(dest_dir, exist_ok=True)
         
         response = requests.get(url, stream=True, timeout=60)
         response.raise_for_status()

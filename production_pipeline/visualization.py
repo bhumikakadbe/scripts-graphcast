@@ -117,7 +117,9 @@ def plot_surface_map(
     
     plt.title(f"GraphCast Medium-Range Forecast: {variable}\nLead Step Index: {time_idx} (T + {(time_idx + 1) * 6} hrs)", weight="bold", pad=15)
     
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, bbox_inches="tight")
     plt.close()
     logger.info("Surface map successfully saved.")
@@ -213,7 +215,9 @@ def plot_wind_vectors(
         
     plt.title(f"GraphCast 10m Atmospheric Circulation & Wind Streamline\nStep Index: {time_idx} (T + {(time_idx + 1) * 6} hrs)", weight="bold", pad=15)
     
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, bbox_inches="tight")
     plt.close()
     logger.info("Wind vector plot saved successfully.")
@@ -267,7 +271,9 @@ def plot_vertical_profile(
     plt.title(f"Vertical Atmospheric Profile (Lat: {lat:.2f}, Lon: {lon:.2f})\nLead Step Index: {time_idx}", weight="bold", pad=15)
     ax1.grid(True, which="both", linestyle="--", alpha=0.5)
     
-    os.makedirs(os.path.dirname(output_path), exist_ok=True)
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, bbox_inches="tight")
     plt.close()
     logger.info("Vertical profile plot saved successfully.")

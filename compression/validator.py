@@ -13,6 +13,7 @@ Checks that the following statistics match within defined tolerances:
 This is a prerequisite gate before compressed data can be used for model training.
 """
 
+import os
 import logging
 from typing import Optional
 import numpy as np
@@ -214,6 +215,9 @@ def plot_validation_scatter(
         ax.axis("off")
 
     plt.tight_layout()
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, dpi=130, bbox_inches="tight")
     plt.close()
     log.info(f"Validation scatter plot saved: {output_path}")
@@ -264,7 +268,7 @@ def validate_compression(
 
     # Print summary
     print(f"\n{'='*55}")
-    print(f"  Compression Validation Report")
+    print("  Compression Validation Report")
     print(f"{'='*55}")
     print(df[["variable", "status", "mean_rel_error_pct", "std_rel_error_pct",
               "pearson_r"]].to_string(index=False))
@@ -272,7 +276,7 @@ def validate_compression(
     if not overall_passed:
         failed = df[df["status"] == "FAIL"]["variable"].tolist()
         print(f"  Failed variables: {failed}")
-        print(f"  Action: Increase PCA components or relax compression ratio.")
+        print("  Action: Increase PCA components or relax compression ratio.")
     print(f"{'='*55}\n")
 
     log.info("=" * 55)

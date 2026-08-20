@@ -251,7 +251,7 @@ def plot_importance(importance_df: pd.DataFrame, year: int, output_path: str):
 
     # Right: Permutation importance
     ax2 = axes[1]
-    bars2 = ax2.barh(
+    ax2.barh(
         importance_df["label"][::-1],
         importance_df["perm_importance_mean"][::-1],
         xerr=importance_df["perm_importance_std"][::-1],
@@ -262,6 +262,9 @@ def plot_importance(importance_df: pd.DataFrame, year: int, output_path: str):
     ax2.set_xlim(left=0)
 
     plt.tight_layout()
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, dpi=150, bbox_inches="tight")
     plt.close()
     log.info(f"Importance chart saved: {output_path}")

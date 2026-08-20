@@ -15,18 +15,12 @@ Usage:
 """
 
 import os
-import sys
 import argparse
 import logging
-import dataclasses
-import xarray as xr
 import jax
-import pandas as pd
 
 from production_pipeline import training
-from production_pipeline import preprocessing
 from production_pipeline import progressive_upgrade
-from graphcast import graphcast
 from analysis.unseen_validation import run_unseen_validation
 
 logging.basicConfig(

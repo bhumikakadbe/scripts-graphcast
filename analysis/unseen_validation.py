@@ -38,6 +38,7 @@ from production_pipeline import inference
 from production_pipeline.progressive_upgrade import generate_simulated_dataset, check_downloads_complete
 
 # Setup logging
+Path("logs").mkdir(exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="[%(asctime)s - %(levelname)s] %(message)s",
@@ -48,9 +49,6 @@ logging.basicConfig(
     ]
 )
 log = logging.getLogger("UnseenValidation")
-
-# Ensure logs directory exists
-Path("logs").mkdir(exist_ok=True)
 
 
 def compute_metrics(
@@ -377,6 +375,7 @@ def plot_validation_scorecards(df: pd.DataFrame, year: int):
         
     plt.tight_layout()
     plot_out_path = f"logs/validation_scorecard_{year}.png"
+    os.makedirs(os.path.dirname(plot_out_path), exist_ok=True)
     plt.savefig(plot_out_path, dpi=150)
     plt.close()
     log.info(f"Validation scorecard saved to: {plot_out_path}")

@@ -166,7 +166,7 @@ def extract_significant_events(
     event_6h = event_ds.sizes.get("time", 0)
     bg_daily = background_ds.sizes.get("time", 0)
     compressed_equiv = event_6h + bg_daily
-    log.info(f"\nEvent-based compression summary:")
+    log.info("\nEvent-based compression summary:")
     log.info(f"  Original:    {total_6h} × 6h timesteps")
     log.info(f"  Event data:  {event_6h} × 6h (full resolution, {event_6h/total_6h*100:.1f}%)")
     log.info(f"  Background:  {bg_daily} daily means (compressed {(total_6h-event_6h)//4:.0f} → {bg_daily})")
@@ -226,5 +226,6 @@ def event_summary_report(
             "background_days": background_ds.sizes.get("time", 0),
             "original_mean": float(np.nanmean(orig_vals)),
             "event_mean": float(np.nanmean(event_vals)) if len(event_vals) > 0 else np.nan,
+            "background_mean": float(np.nanmean(bg_vals)) if len(bg_vals) > 0 else np.nan,
         })
     return pd.DataFrame(rows)

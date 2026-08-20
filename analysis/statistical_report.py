@@ -245,6 +245,9 @@ def plot_correlation_heatmap(corr_df: pd.DataFrame, year: int, output_path: str)
     plt.xticks(rotation=30, ha="right", fontsize=9)
     plt.yticks(rotation=0, fontsize=9)
     plt.tight_layout()
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     plt.savefig(output_path, dpi=150, bbox_inches="tight")
     plt.close()
     log.info(f"Correlation heatmap saved: {output_path}")
@@ -255,9 +258,9 @@ def export_markdown_report(stats_df: pd.DataFrame, seasonal_df: pd.DataFrame,
     """Writes a human-readable Markdown statistics report."""
     lines = [
         f"# ERA5 Statistical Report — {year}",
-        f"**Region:** Nagpur (17°N–25°N, 74°E–85°E)  ",
-        f"**Resolution:** 0.25° (native ERA5)  ",
-        f"**Temporal resolution:** 6-hourly  ",
+        "**Region:** Nagpur (17°N–25°N, 74°E–85°E)  ",
+        "**Resolution:** 0.25° (native ERA5)  ",
+        "**Temporal resolution:** 6-hourly  ",
         "",
         "---",
         "",
@@ -291,6 +294,9 @@ def export_markdown_report(stats_df: pd.DataFrame, seasonal_df: pd.DataFrame,
         "- Strongest correlations: ...",
     ]
 
+    out_dir = os.path.dirname(output_path)
+    if out_dir:
+        os.makedirs(out_dir, exist_ok=True)
     with open(output_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
     log.info(f"Markdown report saved: {output_path}")

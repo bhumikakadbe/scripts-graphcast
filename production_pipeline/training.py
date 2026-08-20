@@ -33,7 +33,9 @@ def load_pretrained_checkpoint(filepath: str) -> graphcast.CheckPoint:
 def save_checkpoint(filepath: str, params: dict, model_config: graphcast.ModelConfig, task_config: graphcast.TaskConfig, description: str = "", license_str: str = ""):
     """Serializes and dumps parameters and configurations to a local snapshot file."""
     logger.info(f"Saving checkpoint to: {filepath}")
-    os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    ckpt_dir = os.path.dirname(filepath)
+    if ckpt_dir:
+        os.makedirs(ckpt_dir, exist_ok=True)
     
     ckpt = graphcast.CheckPoint(
         params=params,
